@@ -3,6 +3,23 @@ const audio = document.getElementById("audio"); // you play audio through this
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
+
+
+//fix the blurred bars
+function fitCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const box = canvas.getBoundingClientRect();
+
+    canvas.width = Math.round(box.width * ratio);
+    canvas.height = Math.round(box.height * ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+
+
+window.addEventListener("resize", fitCanvas);
+
 file.onchange = () => { // makes the function run whenever you upload a file
     if (!file.files.length) return; // only run if a file was selected
 
@@ -23,8 +40,8 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 1024; // scary fast fourier transform, the math that lets this happen
-        fftSize: analyzer.smoothingTimeConstant = 0.9;
+        analyzer.fftSize = 4096; // scary fast fourier transform, the math that lets this happen
+        analyzer.smoothingTimeConstant = 0.9;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -32,6 +49,7 @@ audio.onplay = () => { // upon playing the song
     }
 
     audioCtx.resume();
+    fitCanvas();
 };
 
 function draw() { // define a function called 'draw'
@@ -49,7 +67,7 @@ function draw() { // define a function called 'draw'
         ctx.fillRect(
             i * barWidth,
             canvas.height - height,
-            barWidth - 0,
+            barWidth * 16,
             height
         ); // create one bar!
     }
