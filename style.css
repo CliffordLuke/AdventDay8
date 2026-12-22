@@ -10,7 +10,7 @@ body {
 #canvas {
     position: absolute;
     width: 100vw;
-    height: 85vh;
+    height: 90vh;
     left: 0;
     top: 0;
     z-index: -1;
@@ -18,6 +18,47 @@ body {
 }
 
 #audioStuff {
-    position: absolute;
-    bottom: 0;
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+}
+
+#file {
+    color: rgba(255, 255, 255, 0.6);
+    flex: 24;
+    font-size: 13px;
+}
+
+#file::file-selector-button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.3);
+    padding: 10px 10px;
+    border-radius: 999px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+#file::file-selector-button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.5);    
+    transition: 0.2s ease;
+}
+
+#audio {
+    flex: 48;
+    height: 36px;
+    filter: invert(0.92) hue-rotate(180deg);
+    border-radius: 999px;
+}
+
+#blank {
+    flex: 1;
 }
