@@ -40,7 +40,7 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 4096; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 32768; // scary fast fourier transform, the math that lets this happen
         analyzer.smoothingTimeConstant = 0.9;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
@@ -55,6 +55,9 @@ audio.onplay = () => { // upon playing the song
 function draw() { // define a function called 'draw'
     analyzer.getByteFrequencyData(data);
 
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
     const barWidth = canvas.width / data.length; // define a bar width
@@ -67,8 +70,8 @@ function draw() { // define a function called 'draw'
         ctx.fillRect(
             i * barWidth,
             canvas.height - height,
-            barWidth * 16,
-            height
+            barWidth * 2,
+            height * 0.1
         ); // create one bar!
     }
 
