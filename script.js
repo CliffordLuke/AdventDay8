@@ -23,7 +23,8 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 1024; // scary fast fourier transform, the math that lets this happen
+        fftSize: analyzer.smoothingTimeConstant = 0.9;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -41,12 +42,14 @@ function draw() { // define a function called 'draw'
     const barWidth = canvas.width / data.length; // define a bar width
 
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-        const height = data[i];
+        const height = (data[i] / 255) * canvas.height;
+
+        ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
 
         ctx.fillRect(
             i * barWidth,
             canvas.height - height,
-            barWidth - 1,
+            barWidth - 0,
             height
         ); // create one bar!
     }
