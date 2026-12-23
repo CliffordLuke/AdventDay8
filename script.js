@@ -62,10 +62,17 @@ function draw() { // define a function called 'draw'
 
     const barWidth = canvas.width / data.length; // define a bar width
 
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+
+    gradient.addColorStop(0, "#660085");
+    gradient.addColorStop(0.5, "#009e15");
+    gradient.addColorStop(0.7, "#660085");
+    gradient.addColorStop(1, "#370047");
+
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         const height = (data[i] / 255) * canvas.height;
 
-        ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        ctx.fillStyle = gradient;
 
         ctx.fillRect(
             i * barWidth,
